@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin</title>
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <img src="../assets/riecs-glyph.png" alt="RIECS concept" class="nav-logo">
+      <span class="nav-subtitle">Application subtitle</span>
+      <span class="user-info">Administrator</span>
+      <div class="nav-links">
+        <a href="/review">Review</a>
+        <a href="/stats">Statistics</a>
+        <a href="/admin">Admin</a>
+        <a href="/logout">Log out</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Admin panel</h1>
+
+    <!-- Session control -->
+    <section class="admin-section">
+      <h2>Session control</h2>
+
+      <!-- When a session is active: -->
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;flex-wrap:wrap">
+        <span class="session-live-badge">live</span>
+        <span style="font-size:0.95rem">
+          Session started 13 May 2026 at 09:30
+          &mdash; overlap 20%
+          &mdash; chart refresh every 300s
+        </span>
+      </div>
+      <form method="post" action="/session/end"
+            onsubmit="return confirm('End the session for all groups? This cannot be undone.')">
+        <button type="submit" class="btn btn-reject">End session for everyone</button>
+      </form>
+
+      <!-- When no session is active (swap the above block for this one): -->
+      <!--
+      <p class="muted" style="font-size:0.95rem;margin-bottom:1rem">
+        No active session — all groups see the waiting screen.
+      </p>
+      <form method="post" action="/session/start" style="display:flex;flex-direction:column;gap:0.75rem;max-width:440px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:600;color:var(--steel);margin-bottom:0.3rem">
+              Overlap % (0–100)
+            </label>
+            <div style="display:flex;align-items:center;gap:0.5rem">
+              <input type="range" name="overlap_pct" min="0" max="1" step="0.05" value="0" style="flex:1">
+              <span style="font-size:0.9rem;font-weight:600;min-width:3rem;text-align:right">0%</span>
+            </div>
+            <p class="muted" style="font-size:0.78rem;margin-top:0.2rem">Fraction of stories shared by all groups.</p>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:600;color:var(--steel);margin-bottom:0.3rem">
+              Chart refresh (seconds)
+            </label>
+            <input type="number" name="chart_refresh_secs" value="300" min="60" step="60"
+                   class="note-input" style="width:100%">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-finish">Start session</button>
+      </form>
+      -->
+    </section>
+
+    <!-- Group progress -->
+    <section class="admin-section">
+      <h2>Group progress</h2>
+      <table class="admin-table">
+        <thead>
+          <tr><th>Group</th><th>Assigned stories</th><th>Stories with labels</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Group Alpha</td><td>50</td><td>34</td></tr>
+          <tr><td>Group Beta</td><td>50</td><td>42</td></tr>
+          <tr><td>Group Gamma</td><td>50</td><td>18</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Users -->
+    <section class="admin-section">
+      <h2>Users</h2>
+
+      <form method="post" action="/admin/add-user" class="add-user-form">
+        <input type="text"  name="name"  placeholder="Full name"     required class="note-input">
+        <input type="email" name="email" placeholder="Email address" required class="note-input">
+        <select name="group_id">
+          <option value="0">— no group —</option>
+          <option value="1">Group Alpha</option>
+          <option value="2">Group Beta</option>
+          <option value="3">Group Gamma</option>
+        </select>
+        <button type="submit" class="btn btn-add">Add user</button>
+      </form>
+
+      <table class="admin-table" style="margin-top:1rem">
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Group</th><th>Admin</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alice Martin</td>
+            <td>alice@example.com</td>
+            <td>
+              <form method="post">
+                <select name="group_id" onchange="this.form.submit()">
+                  <option value="0">— none —</option>
+                  <option value="1" selected>Group Alpha</option>
+                  <option value="2">Group Beta</option>
+                </select>
+              </form>
+            </td>
+            <td>
+              <form method="post">
+                <input type="checkbox" name="is_admin" onchange="this.form.submit()">
+              </form>
+            </td>
+            <td>
+              <form method="post" onsubmit="return confirm('Remove Alice Martin?')">
+                <button type="submit" class="btn btn-reject" style="padding:0.2rem 0.6rem;font-size:0.8rem">Remove</button>
+              </form>
+            </td>
+          </tr>
+          <tr>
+            <td>Bob Chen</td>
+            <td>bob@example.com</td>
+            <td>
+              <form method="post">
+                <select name="group_id" onchange="this.form.submit()">
+                  <option value="0">— none —</option>
+                  <option value="1">Group Alpha</option>
+                  <option value="2" selected>Group Beta</option>
+                </select>
+              </form>
+            </td>
+            <td>
+              <form method="post">
+                <input type="checkbox" name="is_admin" checked onchange="this.form.submit()">
+              </form>
+            </td>
+            <td>
+              <form method="post" onsubmit="return confirm('Remove Bob Chen?')">
+                <button type="submit" class="btn btn-reject" style="padding:0.2rem 0.6rem;font-size:0.8rem">Remove</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Cross-group overlap -->
+    <section class="admin-section">
+      <h2>Cross-group overlap <span class="muted">(3 stories reviewed by 2+ groups)</span></h2>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Story ID</th>
+            <th>Groups &amp; label counts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>STORY-007</strong></td>
+            <td>
+              <span style="display:inline-block;margin-right:1rem;font-size:0.85rem">
+                <span style="font-weight:600">Group Alpha</span>: 5 labels
+              </span>
+              <span style="display:inline-block;margin-right:1rem;font-size:0.85rem">
+                <span style="font-weight:600">Group Beta</span>: 4 labels
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>STORY-015</strong></td>
+            <td>
+              <span style="display:inline-block;margin-right:1rem;font-size:0.85rem">
+                <span style="font-weight:600">Group Alpha</span>: 3 labels
+              </span>
+              <span style="display:inline-block;margin-right:1rem;font-size:0.85rem">
+                <span style="font-weight:600">Group Gamma</span>: 6 labels
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</body>
+</html>

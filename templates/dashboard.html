@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session Statistics</title>
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <img src="../assets/riecs-glyph.png" alt="RIECS concept" class="nav-logo">
+      <span class="nav-subtitle">Application subtitle</span>
+      <span class="user-info">Username · Group Name</span>
+      <div class="nav-links">
+        <a href="/review">Review</a>
+        <a href="/stats">Statistics</a>
+        <a href="/admin">Admin</a>
+        <a href="/logout">Log out</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="stats-layout">
+
+      <!-- Session history sidebar -->
+      <aside class="session-sidebar">
+        <h3>Sessions</h3>
+        <ul class="session-list">
+          <li class="session-item active">
+            <a href="/stats?session_id=2">
+              <span class="session-group">Session 2</span>
+              <span class="session-date">13 May 2026</span>
+              <span class="session-time">09:30 <span class="session-live">live</span></span>
+              <span class="session-badge">active</span>
+            </a>
+          </li>
+          <li class="session-item">
+            <a href="/stats?session_id=1">
+              <span class="session-group">Session 1</span>
+              <span class="session-date">06 May 2026</span>
+              <span class="session-time">14:00 – 16:45</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main content -->
+      <div class="stats-main">
+
+        <h1>
+          Session 2 — 13 May 2026, 09:30
+          <span class="session-live-badge">live</span>
+        </h1>
+
+        <!-- Group A stats -->
+        <section class="stats-section">
+          <h2>Group Alpha</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-number">34</span>
+              <span class="stat-label">Stories labelled</span>
+              <span class="stat-sub">of 50 assigned</span>
+            </div>
+            <div class="stat-card added">
+              <span class="stat-number">187</span>
+              <span class="stat-label">Labels added</span>
+            </div>
+            <div class="stat-card created">
+              <span class="stat-number">4</span>
+              <span class="stat-label">Labels created</span>
+            </div>
+            <div class="stat-card confirm">
+              <span class="stat-number">63</span>
+              <span class="stat-label">Teammate reviews</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">68%</span>
+              <span class="stat-label">Completion</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Group B stats -->
+        <section class="stats-section">
+          <h2>Group Beta</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-number">42</span>
+              <span class="stat-label">Stories labelled</span>
+              <span class="stat-sub">of 50 assigned</span>
+            </div>
+            <div class="stat-card added">
+              <span class="stat-number">231</span>
+              <span class="stat-label">Labels added</span>
+            </div>
+            <div class="stat-card created">
+              <span class="stat-number">7</span>
+              <span class="stat-label">Labels created</span>
+            </div>
+            <div class="stat-card confirm">
+              <span class="stat-number">89</span>
+              <span class="stat-label">Teammate reviews</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">84%</span>
+              <span class="stat-label">Completion</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cross-group overlap -->
+        <section class="stats-section">
+          <h2>Cross-group overlap</h2>
+          <p><strong>8</strong> stories were reviewed by more than one group.</p>
+          <p><a href="/admin">View details in the admin panel →</a></p>
+        </section>
+
+        <div class="nav-buttons">
+          <a href="/review" class="btn btn-nav">← Back to review</a>
+          <div style="display:flex;gap:0.75rem">
+            <a href="/export?session_id=2" class="btn btn-add">Download results (XLSX)</a>
+            <a href="/export/labelbook" class="btn btn-nav">Download labelbook (XLSX)</a>
+          </div>
+        </div>
+
+      </div><!-- /stats-main -->
+    </div><!-- /stats-layout -->
+  </main>
+</body>
+</html>

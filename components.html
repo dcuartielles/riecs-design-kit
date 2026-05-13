@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIECS Design System — Component Showcase</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .demo-section { margin: 3rem 0; }
+    .demo-section h2 { font-size: 1.1rem; color: var(--navy); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+    .demo-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+    .demo-swatch { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+    .swatch-box { width: 80px; height: 60px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1); }
+    .swatch-label { font-size: 0.72rem; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <img src="assets/riecs-glyph.png" alt="RIECS concept" class="nav-logo">
+      <span class="nav-subtitle">Design System Components</span>
+      <span class="user-info">Component Showcase</span>
+      <div class="nav-links">
+        <a href="templates/login.html">Login</a>
+        <a href="templates/two-column.html">Review</a>
+        <a href="templates/dashboard.html">Stats</a>
+        <a href="templates/admin.html">Admin</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>RIECS Design System — Component Showcase</h1>
+    <p class="muted">Reference for all UI components. Open the template files in <code>templates/</code> for full page examples.</p>
+
+    <!-- ── COLOURS ── -->
+    <div class="demo-section">
+      <h2>1. Brand Colour Tokens</h2>
+      <div class="demo-row">
+        <div class="demo-swatch">
+          <div class="swatch-box" style="background:#2c324c"></div>
+          <div class="swatch-label">--navy<br>#2c324c</div>
+        </div>
+        <div class="demo-swatch">
+          <div class="swatch-box" style="background:#648a9e"></div>
+          <div class="swatch-label">--steel<br>#648a9e</div>
+        </div>
+        <div class="demo-swatch">
+          <div class="swatch-box" style="background:#85ab86"></div>
+          <div class="swatch-label">--sage<br>#85ab86</div>
+        </div>
+        <div class="demo-swatch">
+          <div class="swatch-box" style="background:#376782"></div>
+          <div class="swatch-label">--teal<br>#376782</div>
+        </div>
+        <div class="demo-swatch">
+          <div class="swatch-box" style="background:#f5f2ea;border:1px solid #dde4ea"></div>
+          <div class="swatch-label">--cream<br>#f5f2ea</div>
+        </div>
+        <div class="demo-swatch">
+          <div class="swatch-box" style="background:#dde4ea"></div>
+          <div class="swatch-label">--border<br>#dde4ea</div>
+        </div>
+        <div class="demo-swatch">
+          <div class="swatch-box" style="background:#7a8a9a"></div>
+          <div class="swatch-label">--muted<br>#7a8a9a</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BUTTONS ── -->
+    <div class="demo-section">
+      <h2>2. Buttons</h2>
+      <div class="demo-row">
+        <button class="btn">Default btn</button>
+        <button class="btn btn-add">btn-add</button>
+        <button class="btn btn-next">btn-next</button>
+        <button class="btn btn-finish">btn-finish</button>
+        <button class="btn btn-nav">btn-nav</button>
+        <button class="btn btn-nav disabled">btn-nav disabled</button>
+        <button class="btn btn-reject">btn-reject</button>
+        <button class="btn btn-remove">btn-remove ✕</button>
+      </div>
+      <div class="demo-row">
+        <span style="font-size:0.85rem;color:var(--muted)">Decision circles:</span>
+        <button class="btn btn-decision btn-confirm">&#10003;</button>
+        <button class="btn btn-decision btn-confirm active">&#10003;</button>
+        <button class="btn btn-decision btn-reject">&#10007;</button>
+        <button class="btn btn-decision btn-reject active">&#10007;</button>
+        <button class="btn btn-decision btn-abstain">—</button>
+        <button class="btn btn-decision btn-abstain active">—</button>
+      </div>
+      <div class="demo-row" style="max-width:320px">
+        <a href="#" class="btn btn-google" style="display:block;width:100%">Sign in with Google</a>
+      </div>
+    </div>
+
+    <!-- ── BADGES ── -->
+    <div class="demo-section">
+      <h2>3. Badges &amp; Pills</h2>
+      <div class="demo-row">
+        <span class="badge">badge</span>
+        <span class="badge muted">badge muted</span>
+        <span class="badge-new">NEW</span>
+        <span class="required-badge">required</span>
+        <span class="required-badge" style="background:var(--sage);color:var(--white)">✓ saved</span>
+      </div>
+      <div class="demo-row">
+        <span style="font-size:0.85rem;color:var(--muted)">Source:</span>
+        <span class="source-badge source-human">human</span>
+        <span class="source-badge source-ai">AI</span>
+      </div>
+      <div class="demo-row">
+        <span style="font-size:0.85rem;color:var(--muted)">Label quality:</span>
+        <span class="status-pill status-exact-match" data-tooltip="Exact match tooltip text">Exact match</span>
+        <span class="status-pill status-near-miss" data-tooltip="Near miss tooltip text">Near miss</span>
+        <span class="status-pill status-fragmented" data-tooltip="Fragmented tooltip text">Fragmented</span>
+        <span class="status-pill status-non-canonical" data-tooltip="Non-canonical tooltip text">Non-canonical</span>
+        <span class="status-pill status-no-human-labels">No human labels</span>
+      </div>
+      <div class="demo-row">
+        <span style="font-size:0.85rem;color:var(--muted)">Session state:</span>
+        <span class="session-live-badge">live</span>
+        <span class="session-ended-badge">ended</span>
+        <span class="session-badge">active</span>
+      </div>
+    </div>
+
+    <!-- ── PROGRESS BAR ── -->
+    <div class="demo-section">
+      <h2>4. Progress Bar</h2>
+      <div style="max-width:600px">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 42%"></div>
+          <span class="progress-label">5 / 12</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARDS ── -->
+    <div class="demo-section">
+      <h2>5. Cards</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:860px">
+
+        <div class="story-card">
+          <div class="story-meta">
+            <span class="story-id">STORY-001</span>
+            <span class="badge">Citizen</span>
+            <span class="badge muted">Partner A</span>
+          </div>
+          <div class="story-field">
+            <label>Task</label>
+            <p>As a user, I want to submit observations so that data is collected.</p>
+          </div>
+          <div class="story-field">
+            <label>Goal</label>
+            <p>To contribute to the biodiversity database.</p>
+          </div>
+        </div>
+
+        <div class="ops-card">
+          <h3>Operations card</h3>
+          <p style="font-size:0.9rem;color:var(--muted)">Used in the sticky sidebar. Compact padding, bold heading.</p>
+          <button class="btn btn-add" style="width:100%;margin-top:1rem">Primary action</button>
+        </div>
+
+        <div class="mandatory-section">
+          <h3>Mandatory — unfilled <span class="required-badge">required</span></h3>
+          <p style="font-size:0.88rem;color:var(--muted)">Amber border when not yet completed.</p>
+        </div>
+
+        <div class="mandatory-section filled">
+          <h3>Mandatory — filled <span class="required-badge">✓ saved</span></h3>
+          <p style="font-size:0.88rem;color:var(--muted)">Sage border when complete. Add class <code>filled</code>.</p>
+        </div>
+
+        <div class="teammate-section" style="margin-bottom:0">
+          <h2>Teammate section</h2>
+          <p style="font-size:0.9rem;color:var(--muted)">Left steel border. Used for peer-sourced data.</p>
+        </div>
+
+        <div class="labels-section">
+          <h2>Labels section</h2>
+          <p style="font-size:0.9rem;color:var(--muted)">Plain white card for label lists.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── LABEL ROWS ── -->
+    <div class="demo-section">
+      <h2>6. Label Rows</h2>
+      <div class="labels-section">
+        <div class="label-list">
+
+          <div class="label-row decided-confirm">
+            <div class="label-info">
+              <span class="label-text has-tooltip" data-tooltip="Tooltip with definition text showing on hover.">
+                <strong>Data Management</strong> › Data submission
+              </span>
+              <span class="source-badge source-human">human</span>
+              <span class="status-pill status-exact-match">Exact match</span>
+            </div>
+            <div class="label-actions">
+              <form style="display:flex;gap:0.4rem">
+                <button class="btn btn-decision btn-confirm active">&#10003;</button>
+                <button class="btn btn-decision btn-reject">&#10007;</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="label-row">
+            <div class="label-info">
+              <span class="label-text"><strong>Biodiversity</strong> › Species observation</span>
+              <span class="source-badge source-ai">AI</span>
+              <span class="status-pill status-near-miss">Near miss</span>
+            </div>
+            <div class="label-actions">
+              <form style="display:flex;gap:0.4rem">
+                <button class="btn btn-decision btn-confirm">&#10003;</button>
+                <button class="btn btn-decision btn-reject">&#10007;</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="label-row decided-reject">
+            <div class="label-info">
+              <span class="label-text"><strong>Technology</strong> › Mobile applications</span>
+              <span class="source-badge source-ai">AI</span>
+              <span class="status-pill status-non-canonical">Non-canonical</span>
+            </div>
+            <div class="label-actions">
+              <form style="display:flex;gap:0.4rem">
+                <button class="btn btn-decision btn-confirm">&#10003;</button>
+                <button class="btn btn-decision btn-reject active">&#10007;</button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STAT CARDS ── -->
+    <div class="demo-section">
+      <h2>7. KPI Stats Grid</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number">42</span>
+          <span class="stat-label">Stories labelled</span>
+          <span class="stat-sub">of 50 assigned</span>
+        </div>
+        <div class="stat-card added">
+          <span class="stat-number">231</span>
+          <span class="stat-label">Labels added</span>
+        </div>
+        <div class="stat-card created">
+          <span class="stat-number">7</span>
+          <span class="stat-label">Labels created</span>
+        </div>
+        <div class="stat-card confirm">
+          <span class="stat-number">89</span>
+          <span class="stat-label">Teammate reviews</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">84%</span>
+          <span class="stat-label">Completion</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FORMS ── -->
+    <div class="demo-section">
+      <h2>8. Form Inputs</h2>
+      <div style="max-width:500px;display:flex;flex-direction:column;gap:0.75rem">
+        <input type="text" class="note-input" placeholder="Text input (.note-input)">
+        <select>
+          <option value="">— select an option —</option>
+          <optgroup label="Category A">
+            <option>Option 1</option>
+            <option>Option 2</option>
+          </optgroup>
+          <optgroup label="Category B">
+            <option>Option 3</option>
+          </optgroup>
+        </select>
+        <textarea class="note-input" style="min-height:80px;resize:vertical" placeholder="Textarea input"></textarea>
+
+        <div class="radio-group">
+          <label><input type="radio" name="demo-radio" value="a"> Radio option A</label>
+          <label><input type="radio" name="demo-radio" value="b"> Radio option B</label>
+          <label><input type="radio" name="demo-radio" value="c"> Radio option C</label>
+        </div>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" checked> Checkbox option 1</label>
+          <label><input type="checkbox"> Checkbox option 2</label>
+          <label><input type="checkbox"> Checkbox option 3</label>
+        </div>
+
+        <div class="relevance-options">
+          <label><input type="radio" name="relevance" value="Normal" checked> Normal</label>
+          <label class="high"><input type="radio" name="relevance" value="High"> High</label>
+          <label class="very-high"><input type="radio" name="relevance" value="VeryHigh"> Very high</label>
+        </div>
+
+        <div class="label-description">
+          This is the .label-description hint box. Shown below a select when a label has a definition. Uses a steel left border and light blue background.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TABLES ── -->
+    <div class="demo-section">
+      <h2>9. Tables</h2>
+      <div style="max-width:700px;display:flex;flex-direction:column;gap:1.5rem">
+
+        <div>
+          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem">.admin-table</p>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Group</th><th>Progress</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Alice Martin</td><td>Group Alpha</td><td>34 / 50</td></tr>
+              <tr><td>Bob Chen</td><td>Group Beta</td><td>42 / 50</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem">.labelbook-table (zebra striped, bordered)</p>
+          <table class="labelbook-table">
+            <thead>
+              <tr><th>Label</th><th>Sublabel</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr class="labelbook-row">
+                <td class="labelbook-col-label">Data Management</td>
+                <td class="labelbook-col-sub">Data submission</td>
+                <td class="labelbook-col-desc">Data submitted by participants in citizen science projects.</td>
+              </tr>
+              <tr class="labelbook-row is-new">
+                <td class="labelbook-col-label"><span class="badge-new">NEW</span> Biodiversity</td>
+                <td class="labelbook-col-sub">Species observation</td>
+                <td class="labelbook-col-desc">Observations of individual species in the field. Yellow row background when is-new.</td>
+              </tr>
+              <tr class="labelbook-row">
+                <td class="labelbook-col-label">Technology</td>
+                <td class="labelbook-col-sub">Mobile applications</td>
+                <td class="labelbook-col-desc">Software applications running on mobile devices.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── UTILITY CLASSES ── -->
+    <div class="demo-section">
+      <h2>10. Utility Classes</h2>
+      <p class="muted">This text uses .muted (color: var(--muted))</p>
+      <p class="warning">This is a .warning box — amber background, dark orange text. Used for alerts and required-field notices.</p>
+      <p class="error">This is .error — dark red text for inline error messages.</p>
+    </div>
+
+  </main>
+</body>
+</html>
